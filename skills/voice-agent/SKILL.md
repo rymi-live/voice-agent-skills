@@ -70,7 +70,7 @@ Before any tool call, write the design. Read [design.md](references/design.md) f
    - **custom:** the primary `stt_*`, `llm_*` and `tts_*` provider and model from `preview_stack`, and the voice. Rymi's routing adds the fallbacks.
 
    For both kinds:
-   - Put the hours, the timezone and the address in `persona.companyDescription` ("Open Monday to Saturday, 10:00 to 20:00 IST (Asia/Kolkata). Closed Sunday."). The prompt's own clock says UTC, so the agent needs the timezone in words.
+   - Set `advanced.timezone` to the business's IANA timezone (`"Asia/Kolkata"`): the prompt and the date and time the agent works with follow it. Put the hours and the address in `persona.companyDescription` ("Open Monday to Saturday, 10:00 to 20:00. Closed Sunday.").
    - Set `advanced.pronunciations` for the business and staff names ([speech.md](references/speech.md)).
    - Write the fields yourself. `generate_agent_draft` returns too little to build on, and it suggests a voice that may not be native.
 5. Knowledge: `add_knowledge_source` with `kind: "url"` for the website's FAQ or pricing pages, or `kind: "text"` for anything the user pasted. A new source starts as `pending`. Check `list_knowledge_sources` and wait until it is ready before you run evals.
@@ -156,7 +156,7 @@ End with one short block:
 | Building one agent for inbound and outbound | Build two: each has its own opener and goal. |
 | Sending part of `persona` on `update_agent` | Send the whole object, merged from `get_agent`. |
 | `offLimitsTopics` or `prohibitedClaims` sent as a list | They are strings. Join the items with semicolons. |
-| No timezone in the agent's description | Write it in words: the prompt's clock is UTC. |
+| No `advanced.timezone` | Set it, or the agent has no local clock for "tomorrow at 6". |
 | Editing after publish without publishing again | Calls serve the published version, so run `publish_agent` again, even after `set_agent_tools`. |
 | `handoff_to_human` without `advanced.transferNumber` | Set the number first, or leave the tool off. |
 | Promising a phone number that doesn't exist yet | Say what's missing and send them to the step that fixes it. |
